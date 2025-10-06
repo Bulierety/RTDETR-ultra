@@ -14,16 +14,17 @@ from ultralytics import RTDETR
 # 更多问题解答请看使用说明.md下方<常见疑问>
 
 if __name__ == '__main__':
-    model = RTDETR('ultralytics/cfg/models/rt-detr/rtdetr-r18.yaml')
-    # model.load('') # loading pretrain weights
-    model.train(data='/root/dataset/dataset_visdrone/data.yaml',
+    model = RTDETR('/gz-data/RTDETR-ultra/ultralytics/cfg/models/rt-detr/rtdetr-r18.yaml')
+    model.load('/gz-data/RTDETR-ultra/weights/rtdetr-r18.pt')      # loading pretrain weights
+    model.train(data='/gz-data/RTDETR-ultra/VisDrone/data.yaml',
                 cache=False,
                 imgsz=640,
-                epochs=300,
+                epochs=400,
                 batch=4,
                 workers=4, # Windows下出现莫名其妙卡主的情况可以尝试把workers设置为0
                 # device='0,1', # 指定显卡和多卡训练参考<使用教程.md>下方常见错误和解决方案
                 # resume='', # last.pt path
                 project='runs/train',
                 name='exp',
+                patience=25,  # 添加早停参数，25轮没有改善就停止训练
                 )
