@@ -35,6 +35,7 @@ from ultralytics.nn.backbone.mobilenetv4 import *
 from ultralytics.nn.backbone.starnet import *
 from ultralytics.nn.backbone.MambaOut import *
 
+
 try:
     import thop
 except ImportError:
